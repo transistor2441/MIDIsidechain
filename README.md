@@ -2,7 +2,7 @@
 
 MIDI-triggered sidechain curves for Akai MPC standalone (target: MPC Live III), by transistor2441.
 
-**Status: PROTOTYPE 0.1** - builds and passes the SDK host simulator and its own tests; **not yet tried on an MPC**.
+**Status: PROTOTYPE 0.2** - builds and passes the SDK host simulator and its own tests; **not yet tried on an MPC**.
 
 ## What it does
 
@@ -23,21 +23,33 @@ route is not part of Akai's official SDK and a future MPC OS could change it.
 
 ## Pages
 
-**CURVE**
+The **CURVE** and **LEVEL** pages show the curve over **one bar** at the MPC's tempo, for a trigger at the start of
+the bar (velocity 127): 48 columns, CC scale 0 / 64 / 127, beats 1-4. It follows every setting below, including Min,
+Max and Depth (Held mode is drawn as a note released at once). The graph is redrawn by the plugin through 48 read-only
+parameters (G01..G48) that the page pictures follow.
+
+**CURVE** (shape and timing)
 
 | Control | Range | What it does |
 |---|---|---|
 | Curve | Linear, Exp, Log, S-Curve, Sine, Gate | Shape of the return from ducked to rest. Exp: fast return, long tail. Log: stays down, returns late. Gate: fully ducked for the whole length, then open at once. |
 | Tension | -100..+100 | Bends the curve in time: below 0 it returns sooner, above 0 it stays ducked longer. No effect on Gate. |
-| Depth | 0..100 % | How far towards Duck Val a hit goes. |
-| Vel Sens | 0..100 % | 0: every hit ducks fully. 100: depth follows velocity. |
 | Attack | 0..200 ms | Ramp from the current value to fully ducked (2 ms by default, against clicks). |
 | Hold | 0..1000 ms | Stays fully ducked before the return (One Shot only). |
-| Length / Len Sync | 10..4000 ms / 1/64..1 Bar | Total length: attack + hold + return. Sync follows the MPC tempo. |
-| Len Mode | ms / Sync | Which of the two lengths is used. |
-| Trig Mode | One Shot / Held | One Shot: the length decides. Held: ducked as long as the note is held, then returns over Length. |
-| Test | On/Off | Fires the curve once (switches itself off). Use it while MIDI Learn is listening. |
+| Len Mode | ms / Sync | Which length is used: a time in ms, or a note value at the MPC's tempo. |
+| Length / Len Sync | 10..4000 ms / 1/64..1 Bar | Total length: attack + hold + return. Only the one Len Mode selects is shown. |
+
+**LEVEL** (thresholds and dynamics)
+
+| Control | Range | What it does |
+|---|---|---|
+| Min | 0..127 | Low threshold: the CC value when fully ducked (0.1 called it Duck Val). |
+| Max | 0..127 | High threshold: the CC value at rest, sent again whenever it changes (0.1: Rest Val). Min above Max turns the curve upside down (a curve that opens a filter, for example). |
+| Depth | 0..100 % | How far from Max towards Min a hit goes. |
+| Vel Sens | 0..100 % | 0: every hit ducks fully. 100: depth follows velocity. |
+| Trig Mode | One Shot / Held | One Shot: the length decides. Held: ducked as long as the note is held, then returns over the length. |
 | Aud Out | Off / Key Tone | Key Tone: the curve as a 55 Hz tone on the plugin's audio output, to feed the MPC's **Mother Ducker** (Mother Ducker Input on this track) if MIDI Learn cannot use the port. |
+| Test | On/Off | Fires the curve once (switches itself off). Use it while MIDI Learn is listening. |
 
 **MIDI**
 
@@ -48,12 +60,11 @@ route is not part of Akai's official SDK and a future MPC OS could change it.
 | Learn | On/Off | The next note played becomes In Note. |
 | Out Ch | 1..16 | Channel of the CC sent. |
 | Out CC | 0..119 | Number of the CC sent (20 by default, an unassigned CC). |
-| Duck Val | 0..127 | CC value when fully ducked. |
-| Rest Val | 0..127 | CC value at rest (sent again whenever it changes). |
 | Port | read only | `OK client:port` when the MIDI port is open, `No port` if it could not be created. |
+| Test | On/Off | As on LEVEL. |
 
-Built-in programs: Pump 1/4, Tight 1/8, Smooth 1/4, Late 1/2, Gate 1/16, Vel Duck, Held Duck. They set only the CURVE
-settings (the first 10 parameters), never the MIDI page.
+Built-in programs: Pump 1/4, Tight 1/8, Smooth 1/4, Late 1/2, Gate 1/16, Vel Duck, Held Duck. They set only the curve
+settings (the first 10 parameters), never Min, Max or the MIDI page.
 
 ## Setting it up on the MPC
 
@@ -66,8 +77,8 @@ settings (the first 10 parameters), never the MIDI page.
 4. **MIDI Learn**: choose the target (e.g. the bass track's volume), tap LEARN, then switch **Test** on in MIDIsidechain
    (or play a kick). The CC is learned.
 5. Calibrate: MIDI Learn spreads 0..127 over the whole volume range (-inf .. +6 dB), with no range setting. Set
-   **Rest Val** to the value where the track sits at the level you want (try 100 first and adjust by ear or by
-   watching the fader), and **Duck Val** to the lowest level.
+   **Max** to the value where the track sits at the level you want (try 100 first and adjust by ear or by
+   watching the fader), and **Min** to the lowest level.
 
 For several targets, map the same CC to several parameters, or add a second MIDIsidechain (its port is named
 "MIDIsidechain 2") with another CC and another curve.
@@ -87,16 +98,23 @@ For several targets, map the same CC to several parameters, or add a second MIDI
 - [ ] No zipper noise on track volume; how much smoothing the MPC applies.
 - [ ] Real delay between the kick and the duck (record the output and look at it).
 - [ ] Two instances: "MIDIsidechain" and "MIDIsidechain 2", and the MPC keeps the routing after a project reload.
+- [ ] The graph redraws when a setting changes (the plugin updates 48 read-only parameters; check that this does
+      not write automation while recording, and that it stays smooth while a knob turns).
 - [ ] CPU: the host simulator shows about 0.01 % of a block on a desktop CPU; the worker thread wakes 2000 times a
       second, which should be negligible.
 
 ## Build and test
 
+Needs **SDK 1.2** or later: the 1.1 UI generator leaves the segment captions of the switches (ms / Sync, One Shot /
+Held, Off / Key Tone) unbound, and the MPC does not draw them.
+
+
 ```
 python3 tools/build.py plugins/MIDIsidechain               # MPC (arm32 + arm64) + native test build
 .sdk-tools/host_sim plugins/MIDIsidechain/build/native/midisidechain.so test --notes 0 --playing
 g++ -std=c++17 -O1 -DMIDISC_TEST -Iframework -Iplugins/MIDIsidechain/src plugins/MIDIsidechain/tests/curve_test.cpp -ldl -lpthread -o /tmp/curve_test
-/tmp/curve_test /tmp                                         # 31 checks, writes the curves as CSV
+/tmp/curve_test /tmp                                         # 36 checks (curves, MIDI, graph = engine), writes CSVs
+python3 plugins/MIDIsidechain/art.py                         # redraws assets/graph_*.png (needs Pillow)
 g++ -std=c++17 -Iplugins/MIDIsidechain/src plugins/MIDIsidechain/tests/layout_test.cpp -o /tmp/layout_test && /tmp/layout_test   # needs libasound2-dev
 ```
 

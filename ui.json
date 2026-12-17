@@ -1,45 +1,1024 @@
 {
-  "kit": "amber",
-  "qlinkGroups": "rows",
-  "pages": [
+ "kit": "amber",
+ "qlinkGroups": "rows",
+ "pages": [
+  {
+   "name": "CURVE",
+   "art": [
     {
-      "name": "CURVE",
-      "controls": [
-        { "param": "Curve",     "widget": "knob", "overlay": "menu" },
-        { "param": "Tension",   "widget": "knob", "polarity": "bipolar" },
-        { "param": "Depth",     "widget": "fader" },
-        { "param": "Vel Sens",  "widget": "knob" },
-
-        { "param": "Attack",    "widget": "fader" },
-        { "param": "Hold",      "widget": "fader" },
-        { "param": "Length",    "widget": "knob", "visibleWhen": { "param": "Len Mode", "choice": "ms" } },
-        { "param": "Len Sync",  "widget": "knob", "overlay": "menu", "visibleWhen": { "param": "Len Mode", "choice": "Sync" } },
-
-        { "param": "Len Mode",  "widget": "switch" },
-        { "param": "Trig Mode", "widget": "switch" },
-        { "param": "Test",      "widget": "switch" },
-        { "param": "Aud Out",   "widget": "switch" }
-      ]
+     "image": "graph_bg.png",
+     "x": 23,
+     "y": 45,
+     "w": 1238,
+     "h": 258
     },
     {
-      "name": "MIDI",
-      "controls": [
-        { "param": "In Ch",     "widget": "knob", "overlay": "menu" },
-        { "param": "In Note",   "widget": "knob", "overlay": "menu" },
-        { "param": "Learn",     "widget": "switch" },
-        "empty",
-
-        { "param": "Out Ch",    "widget": "knob", "overlay": "menu" },
-        { "param": "Out CC",    "widget": "knob", "overlay": "menu" },
-        { "param": "Duck Val",  "widget": "fader" },
-        { "param": "Rest Val",  "widget": "fader" },
-
-        { "param": "Port",      "widget": "knob" },
-        { "param": "Test",      "widget": "switch" },
-        "empty",
-        "empty"
-      ]
+     "image": "graph_bar.png",
+     "x": 83,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G01",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 107,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G02",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 131,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G03",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 155,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G04",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 179,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G05",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 203,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G06",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 227,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G07",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 251,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G08",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 275,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G09",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 299,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G10",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 323,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G11",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 347,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G12",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 371,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G13",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 395,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G14",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 419,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G15",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 443,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G16",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 467,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G17",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 491,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G18",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 515,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G19",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 539,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G20",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 563,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G21",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 587,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G22",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 611,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G23",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 635,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G24",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 659,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G25",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 683,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G26",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 707,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G27",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 731,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G28",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 755,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G29",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 779,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G30",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 803,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G31",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 827,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G32",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 851,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G33",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 875,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G34",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 899,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G35",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 923,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G36",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 947,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G37",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 971,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G38",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 995,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G39",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1019,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G40",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1043,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G41",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1067,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G42",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1091,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G43",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1115,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G44",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1139,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G45",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1163,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G46",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1187,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G47",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1211,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G48",
+     "frames": 25
     }
-  ],
-  "style": { "background": "ff1e1d1e" }
+   ],
+   "controls": [
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    {
+     "param": "Curve",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Tension",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Attack",
+     "widget": "fader"
+    },
+    {
+     "param": "Hold",
+     "widget": "fader"
+    },
+    {
+     "param": "Len Mode",
+     "widget": "switch"
+    },
+    {
+     "param": "Length",
+     "widget": "knob",
+     "visibleWhen": {
+      "param": "Len Mode",
+      "choice": "ms"
+     }
+    },
+    {
+     "param": "Len Sync",
+     "widget": "knob",
+     "overlay": "menu",
+     "visibleWhen": {
+      "param": "Len Mode",
+      "choice": "Sync"
+     }
+    },
+    "empty"
+   ]
+  },
+  {
+   "name": "LEVEL",
+   "art": [
+    {
+     "image": "graph_bg.png",
+     "x": 23,
+     "y": 45,
+     "w": 1238,
+     "h": 258
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 83,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G01",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 107,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G02",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 131,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G03",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 155,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G04",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 179,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G05",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 203,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G06",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 227,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G07",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 251,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G08",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 275,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G09",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 299,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G10",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 323,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G11",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 347,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G12",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 371,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G13",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 395,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G14",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 419,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G15",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 443,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G16",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 467,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G17",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 491,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G18",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 515,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G19",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 539,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G20",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 563,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G21",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 587,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G22",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 611,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G23",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 635,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G24",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 659,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G25",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 683,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G26",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 707,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G27",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 731,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G28",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 755,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G29",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 779,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G30",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 803,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G31",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 827,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G32",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 851,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G33",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 875,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G34",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 899,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G35",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 923,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G36",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 947,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G37",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 971,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G38",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 995,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G39",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1019,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G40",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1043,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G41",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1067,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G42",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1091,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G43",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1115,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G44",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1139,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G45",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1163,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G46",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1187,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G47",
+     "frames": 25
+    },
+    {
+     "image": "graph_bar.png",
+     "x": 1211,
+     "y": 79,
+     "w": 24,
+     "h": 212,
+     "param": "G48",
+     "frames": 25
+    }
+   ],
+   "controls": [
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    {
+     "param": "Min",
+     "widget": "fader"
+    },
+    {
+     "param": "Max",
+     "widget": "fader"
+    },
+    {
+     "param": "Depth",
+     "widget": "fader"
+    },
+    {
+     "param": "Vel Sens",
+     "widget": "knob"
+    },
+    {
+     "param": "Trig Mode",
+     "widget": "switch"
+    },
+    {
+     "param": "Aud Out",
+     "widget": "switch"
+    },
+    {
+     "param": "Test",
+     "widget": "switch"
+    },
+    "empty"
+   ]
+  },
+  {
+   "name": "MIDI",
+   "controls": [
+    {
+     "param": "In Ch",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "In Note",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Learn",
+     "widget": "switch"
+    },
+    "empty",
+    {
+     "param": "Out Ch",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Out CC",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Port",
+     "widget": "knob"
+    },
+    {
+     "param": "Test",
+     "widget": "switch"
+    }
+   ]
+  }
+ ],
+ "style": {
+  "background": "ff1e1d1e"
+ }
 }

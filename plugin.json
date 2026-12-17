@@ -10,7 +10,7 @@
   "category": "Synth",
   "file32": "VST/midisidechain-arm32.so",
   "file64": "VST/midisidechain-arm64.so",
-  "description": "MIDIsidechain 0.1: a trigger note (C-2 by default) starts a ducking curve (Linear, Exp, Log, S-Curve, Sine, Gate; tension, attack, hold, length in ms or synced) and sends it as a MIDI CC on its own MIDI port 'MIDIsidechain', to map with MIDI Learn to track volumes or effect parameters. Optional key tone on the audio output for Mother Ducker.",
+  "description": "MIDIsidechain 0.2: a trigger note (C-2 by default) starts a ducking curve (Linear, Exp, Log, S-Curve, Sine, Gate; tension, attack, hold, length in ms or synced) and sends it as a MIDI CC on its own MIDI port 'MIDIsidechain', to map with MIDI Learn to track volumes or effect parameters. A graph of the curve over one bar. Optional key tone on the audio output for Mother Ducker.",
   "author": "transistor2441",
   "url": "",
   "license": "MIT"

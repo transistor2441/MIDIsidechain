@@ -138,7 +138,40 @@ int main(int argc, char** argv)
         CHECK(valueAt(r, 100 + q / 4 - 300) == 0 && valueAt(r, 100 + q / 4 + 200) == 100, "Gate 1/16: closed for a sixteenth, then open");
     }
 
-    // 8. note names
+    // 8. the graph (worker thread) matches what the engine sends, for several settings
+    {
+        struct Case { const char* name; int curve; float tension; int lenMode; float lenMs; int sync; float lo, hi, depth, hold; };
+        const Case cases[] = {
+            { "Exp 1/4",            cExp,    0, 1, 250,  8,  0, 100, 100, 0 },
+            { "S-Curve 1/2 Min 40", cSCurve, 0, 1, 250, 10, 40, 110, 100, 0 },
+            { "Log 700 ms t+50",    cLog,   50, 0, 700,  8,  0, 127,  80, 0 },
+            { "Linear 1 Bar hold",  cLinear, 0, 1, 250, 11, 10,  90, 100, 200 },
+            { "Gate 1/8",           cGate,   0, 1, 250,  5,  0, 100, 100, 0 },
+        };
+        for (const Case& k : cases)
+        {
+            MIDIsidechain p;
+            p.set(kCurve, (float)k.curve); p.set(kTension, k.tension); p.set(kLenMode, (float)k.lenMode); p.set(kLenMs, k.lenMs);
+            p.set(kLenSync, (float)k.sync); p.set(kDuckVal, k.lo); p.set(kRestVal, k.hi); p.set(kDepth, k.depth); p.set(kHold, k.hold);
+            p.parameterChanged(kCurve, (float)k.curve);
+            Run r = run(p, { { 0, 0, 127, 0, true } }, 3, 120.0, 128);
+            std::this_thread::sleep_for(std::chrono::milliseconds(120));   // let the worker redraw
+            int worst = 0;
+            std::string levels;
+            for (int i = 0; i < kGraphCols; ++i)
+            {
+                const int64_t s = (int64_t)((i + 0.5) / kGraphCols * 88200.0);   // one bar at 120 BPM = 2 s
+                const int eng = (int)std::lround(valueAt(r, s) / 127.0 * kGraphLevels);
+                worst = std::max(worst, std::abs(eng - p.graphLevel(i)));
+                levels += (i ? "," : "") + std::to_string(p.graphLevel(i));
+            }
+            char msg[120]; std::snprintf(msg, sizeof msg, "graph matches the engine, %s (worst column off by %d of 24)", k.name, worst);
+            CHECK(worst <= 1, msg);
+            std::printf("     levels %s: %s\n", k.name, levels.c_str());
+        }
+    }
+
+    // 9. note names
     CHECK(noteName(0) == "C-2" && noteName(60) == "C3" && noteName(127) == "G8", "note names: 0 = C-2, 60 = C3");
 
     std::printf("%s (%d failures)\n", fails ? "FAILED" : "PASSED", fails);

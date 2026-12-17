@@ -12,6 +12,9 @@
 //   track MIDI ──► note filter (In Ch, In Note) ──► envelope (Attack, Hold, release curve) ──► value
 //   value = Rest + (Duck - Rest) × curve × Depth × velocity amount
 //   value ──► audio thread pushes "CC changed" into a lock-free queue ──► worker thread ──► ALSA port
+//   The CURVE and LEVEL pages draw the curve over one bar: 48 read-only parameters (G01..G48) hold the column
+//   heights, worked out by the worker thread whenever a setting or the tempo changes; each column of the
+//   picture is a film strip that follows one of them.
 //   Optional: the curve as a 55 Hz tone on the plugin's audio output (Aud Out = Key Tone), to drive
 //   the MPC's Mother Ducker if MIDI Learn cannot use the port.
 //
@@ -56,8 +59,8 @@ enum ParamIndex
     kVelSens,       // 0..100 %   0 = every hit full depth; 100 = depth follows velocity
     kTrigMode,      // One Shot (the length decides) / Held (ducked while the note is held)
     kNumProgramParams,
-    kDuckVal = kNumProgramParams,   // 0..127  CC value when fully ducked
-    kRestVal,       // 0..127  CC value at rest
+    kDuckVal = kNumProgramParams,   // "Min": 0..127  CC value when fully ducked (the low threshold)
+    kRestVal,       // "Max": 0..127  CC value at rest (the high threshold)
     kInChannel,     // Omni / 1..16
     kInNote,        // 0..127  trigger note (0 = C-2)
     kLearn,         // On: the next note played becomes In Note
@@ -66,8 +69,12 @@ enum ParamIndex
     kTest,          // On: fires the curve once (also handy for MIDI Learn), then switches itself off
     kAudioOut,      // Off / Key Tone
     kPortStatus,    // read only: shows whether the MIDI port is open
-    kNumParams
+    kGraph0,        // 48 read-only parameters G01..G48: the curve over one bar, drawn by the CURVE and LEVEL pages
+    kNumParams = kGraph0 + 48
 };
+
+constexpr int kGraphCols   = 48;    // one column per 1/48 bar
+constexpr int kGraphLevels = 24;    // column height 0..24 (frames of assets/graph_bar.png)
 
 const char* const kCurveNames[] = { "Linear", "Exp", "Log", "S-Curve", "Sine", "Gate" };
 enum Curve { cLinear, cExp, cLog, cSCurve, cSine, cGate };
@@ -166,8 +173,8 @@ public:
         addParam(mpc::floatParam ("velsens",  "Vel Sens",  0.0f, 100.0f, 0.0f, "%", 0));
         addParam(mpc::choiceParam("trigmode", "Trig Mode", { "One Shot", "Held" }, 0));
 
-        addParam(mpc::intParam   ("duckval",  "Duck Val",  0, 127, 0));
-        addParam(mpc::intParam   ("restval",  "Rest Val",  0, 127, 100));
+        addParam(mpc::intParam   ("duckval",  "Min",       0, 127, 0));     // ids kept from 0.1
+        addParam(mpc::intParam   ("restval",  "Max",       0, 127, 100));
         addParam(mpc::choiceParam("inch",     "In Ch",     inCh, 0));
         addParam(mpc::intParam   ("innote",   "In Note",   0, 127, 0));
         addParam(mpc::boolParam  ("learn",    "Learn",     false));
@@ -178,6 +185,15 @@ public:
         mpc::Param port = mpc::intParam("port", "Port", 0, 0, 0);
         port.automatable = false;
         addParam(port);
+        for (int i = 0; i < kGraphCols; ++i)
+        {
+            char id[8], name[8];
+            std::snprintf(id, sizeof id, "g%02d", i + 1);
+            std::snprintf(name, sizeof name, "G%02d", i + 1);
+            mpc::Param g = mpc::intParam(id, name, 0, kGraphLevels, 0);
+            g.automatable = false;
+            addParam(g);
+        }
 
         //                 Depth Curve    Tens  Att  Hold LenMode Len  Sync Vel Trig
         addProgram("Pump 1/4",    {100, cExp,     0,   2,   0,  1,  250,  8,   0, 0});
@@ -222,6 +238,11 @@ public:
         float* outR = ctx.numOutputs > 1 ? ctx.outputs[1] : nullptr;
 
         if (resendRequest_.exchange(false, std::memory_order_acq_rel)) lastSent_ = -1;
+        if (ctx.transport.valid && ctx.transport.tempoValid && ctx.transport.bpm > 1.0)
+        {
+            graphBpm_.store((float)ctx.transport.bpm, std::memory_order_relaxed);
+            graphSig_.store(std::max(1, ctx.transport.timeSigNumerator) * 100 + std::max(1, ctx.transport.timeSigDenominator), std::memory_order_relaxed);
+        }
         if (testRequest_.exchange(false, std::memory_order_acq_rel)) trigger(127, ctx.transport, /*fromTest*/ true);
 
         const int  inChoice = getInt(kInChannel);          // 0 = Omni
@@ -296,6 +317,7 @@ public:
 
     void parameterChanged(int index, float plain) override
     {
+        if (index < kNumProgramParams || index == kDuckVal || index == kRestVal) graphDirty_.store(true, std::memory_order_release);
         if (index == kTest)
         {
             const bool on = plain >= 0.5f;
@@ -431,6 +453,7 @@ private:
     }
 #ifdef MIDISC_TEST
 public:
+    int graphLevel(int i) const { return getInt(kGraph0 + i); }
     void (*testHook)(int64_t sample, int ch, int cc, int value) = nullptr;
     int64_t testClock_ = 0;
 private:
@@ -458,6 +481,8 @@ private:
                 set(kInNote, (float)ln); notifyHostParameterChanged(kInNote);
                 set(kLearn, 0.0f);       notifyHostParameterChanged(kLearn);
             }
+            updateGraph();
+
             const int64_t off = testOffAt_.load(std::memory_order_acquire);
             if (off != 0 && nowMs() >= off)
             {
@@ -467,6 +492,61 @@ private:
             std::this_thread::sleep_for(std::chrono::microseconds(500));
         }
         port_.close();
+    }
+
+    // ---- the graph: the curve over one bar, as 48 read-only parameters (worker thread) ----
+public:
+    // Value of the curve (as a CC value 0..127) at tSec after a trigger with velocity 127, from the current
+    // parameters. The same stages as the audio engine (advance()), written as a function of time.
+    float curveValueAt(double tSec, double bpm, int sigNum, int sigDen) const
+    {
+        const float depth = get(kDepth) * 0.01f;
+        const float lo = (float)getInt(kDuckVal), hi = (float)getInt(kRestVal);
+        double total;
+        if (getInt(kLenMode) == 1)
+        {
+            const int idx = mpc::clamp(getInt(kLenSync), 0, (int)(sizeof kSyncQuarters / sizeof kSyncQuarters[0]) - 1);
+            double q = kSyncQuarters[idx];
+            if (q < 0.0) q = 4.0 * (double)sigNum / (double)sigDen;
+            total = q * 60.0 / bpm;
+        }
+        else total = get(kLenMs) * 0.001;
+        const bool held = getInt(kTrigMode) == 1;          // shown as a note released at once
+        const double att = std::max(0.0f, get(kAttack)) * 0.001;
+        const double hold = held ? 0.0 : std::max(0.0f, get(kHold)) * 0.001;
+        const double rel = held ? total : std::max(1e-4, total - att - hold);
+        float d;
+        if (tSec < att)                 d = (float)(tSec / att);
+        else if (tSec < att + hold)     d = 1.0f;
+        else if (tSec < att + hold + rel) d = releaseShape(getInt(kCurve), (float)((tSec - att - hold) / rel), get(kTension));
+        else                            d = 0.0f;
+        return hi + (lo - hi) * d * depth;
+    }
+private:
+    void updateGraph()
+    {
+        const float bpm = graphBpm_.load(std::memory_order_relaxed);
+        const int sig = graphSig_.load(std::memory_order_relaxed);
+        if (bpm != shownBpm_ || sig != shownSig_) { shownBpm_ = bpm; shownSig_ = sig; graphDirty_.store(true); }
+        if (!graphDirty_.load(std::memory_order_acquire)) return;
+        const int64_t now = nowMs();
+        if (now - lastGraphMs_ < 30) return;               // at most ~33 redraws a second while a knob turns
+        lastGraphMs_ = now;
+        graphDirty_.store(false, std::memory_order_release);
+
+        const int num = std::max(1, sig / 100), den = std::max(1, sig % 100);
+        const double bar = 4.0 * num / den * 60.0 / bpm;
+        for (int i = 0; i < kGraphCols; ++i)
+        {
+            const double t = (i + 0.5) / kGraphCols * bar;
+            const float v = curveValueAt(t, bpm, num, den);
+            const int level = mpc::clamp((int)std::lround(v / 127.0f * kGraphLevels), 0, kGraphLevels);
+            if (getInt(kGraph0 + i) != level)
+            {
+                set(kGraph0 + i, (float)level);
+                notifyHostParameterChanged(kGraph0 + i);
+            }
+        }
     }
 
     // audio-thread state
@@ -487,6 +567,12 @@ private:
     std::atomic<int64_t> testOffAt_{0};
     std::atomic<int>     portClient_{-2}, portPort_{-1};
     bool testWasOn_ = false;
+    std::atomic<bool>    graphDirty_{true};
+    std::atomic<float>   graphBpm_{120.0f};
+    std::atomic<int>     graphSig_{404};
+    float   shownBpm_ = 0.0f;
+    int     shownSig_ = 0;
+    int64_t lastGraphMs_ = 0;
 
     // worker-thread state
     alsalite::OutPort port_;
