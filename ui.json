@@ -1,0 +1,45 @@
+{
+  "kit": "amber",
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "CURVE",
+      "controls": [
+        { "param": "Curve",     "widget": "knob", "overlay": "menu" },
+        { "param": "Tension",   "widget": "knob", "polarity": "bipolar" },
+        { "param": "Depth",     "widget": "fader" },
+        { "param": "Vel Sens",  "widget": "knob" },
+
+        { "param": "Attack",    "widget": "fader" },
+        { "param": "Hold",      "widget": "fader" },
+        { "param": "Length",    "widget": "knob", "visibleWhen": { "param": "Len Mode", "choice": "ms" } },
+        { "param": "Len Sync",  "widget": "knob", "overlay": "menu", "visibleWhen": { "param": "Len Mode", "choice": "Sync" } },
+
+        { "param": "Len Mode",  "widget": "switch" },
+        { "param": "Trig Mode", "widget": "switch" },
+        { "param": "Test",      "widget": "switch" },
+        { "param": "Aud Out",   "widget": "switch" }
+      ]
+    },
+    {
+      "name": "MIDI",
+      "controls": [
+        { "param": "In Ch",     "widget": "knob", "overlay": "menu" },
+        { "param": "In Note",   "widget": "knob", "overlay": "menu" },
+        { "param": "Learn",     "widget": "switch" },
+        "empty",
+
+        { "param": "Out Ch",    "widget": "knob", "overlay": "menu" },
+        { "param": "Out CC",    "widget": "knob", "overlay": "menu" },
+        { "param": "Duck Val",  "widget": "fader" },
+        { "param": "Rest Val",  "widget": "fader" },
+
+        { "param": "Port",      "widget": "knob" },
+        { "param": "Test",      "widget": "switch" },
+        "empty",
+        "empty"
+      ]
+    }
+  ],
+  "style": { "background": "ff1e1d1e" }
+}

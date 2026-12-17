@@ -1,0 +1,17 @@
+{
+  "name": "MIDIsidechain",
+  "manufacturer": "transistor2441",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "TZjJ",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/midisidechain-arm32.so",
+  "file64": "VST/midisidechain-arm64.so",
+  "description": "MIDIsidechain 0.1: a trigger note (C-2 by default) starts a ducking curve (Linear, Exp, Log, S-Curve, Sine, Gate; tension, attack, hold, length in ms or synced) and sends it as a MIDI CC on its own MIDI port 'MIDIsidechain', to map with MIDI Learn to track volumes or effect parameters. Optional key tone on the audio output for Mother Ducker.",
+  "author": "transistor2441",
+  "url": "",
+  "license": "MIT"
+}
