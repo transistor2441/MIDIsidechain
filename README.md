@@ -2,7 +2,7 @@
 
 MIDI-triggered sidechain curves for Akai MPC standalone (target: MPC Live III), by transistor2441.
 
-**Status: PROTOTYPE 0.2** - builds and passes the SDK host simulator and its own tests; **not yet tried on an MPC**.
+**Status: PROTOTYPE 0.2.0** (built with MPC Plugin SDK 1.2) - builds and passes the SDK host simulator and its own tests; **not yet tried on an MPC**.
 
 ## What it does
 
@@ -65,6 +65,17 @@ parameters (G01..G48) that the page pictures follow.
 
 Built-in programs: Pump 1/4, Tight 1/8, Smooth 1/4, Late 1/2, Gate 1/16, Vel Duck, Held Duck. They set only the curve
 settings (the first 10 parameters), never Min, Max or the MIDI page.
+
+## Sounds mode tile and Track Edit icon
+
+`browser_images/soundsmode.png` and `trackedit.png` (SDK 1.2): the pumping curve in the plugin's amber, made with
+`python3 tools/make_tile.py plugins/MIDIsidechain --background plugins/MIDIsidechain/tile_src/pump.png --dim 0.25`.
+
+## Desktop software
+
+Not built for the MPC 3 desktop software (`--desktop`, new in SDK 1.2) on purpose: the MIDI port is an ALSA port,
+which exists only on the standalone MPCs (Linux). On a Mac or PC the plugin would load but show `No port` and send
+nothing. A desktop version would need a CoreMIDI (macOS) / Windows MIDI port instead.
 
 ## Setting it up on the MPC
 

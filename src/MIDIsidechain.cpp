@@ -351,7 +351,7 @@ private:
         info.name         = "MIDIsidechain";
         info.vendor       = "transistor2441";      // must match plugin.json "manufacturer"
         info.uniqueId     = MPC_FOURCC('T', 'Z', 'j', 'J');   // must match plugin.json "uid"
-        info.version      = 1000;
+        info.version      = 200;      // 0.2.0
         info.isInstrument = true;                 // instruments are the only plugins that receive MIDI
         info.numInputs    = 0;
         info.numOutputs   = 2;
