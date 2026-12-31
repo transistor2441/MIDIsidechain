@@ -24,8 +24,7 @@ signal audio, avec la courbe de ton choix.
 
 ## Installation
 
-1. Télécharge `midisidechain-0.2.0-mpc.zip` depuis la
-   [dernière version](https://github.com/transistor2441/MIDIsidechain/releases/latest) et décompresse-le.
+1. Télécharge [`midisidechain-0.2.0-mpc.zip`](https://github.com/transistor2441/MIDIsidechain/raw/main/download/midisidechain-0.2.0-mpc.zip) et décompresse-le.
 2. Copie le dossier `transistor2441 - VST - MIDIsidechain` dans le dossier `VST2 Plugins`, à la racine d'un disque de
    la MPC (disque interne, SSD, carte SD ou clé USB).
 3. Redémarre la MPC. MIDIsidechain apparaît dans Sounds, rubrique **External Plugins**, avec sa vignette.
