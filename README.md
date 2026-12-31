@@ -3,8 +3,10 @@
 **MIDI-triggered sidechain curves for Akai MPC standalone**, by transistor2441.
 Version **0.2.0** · MPC Plugin SDK **1.2** · MIT licence · Guide en français : [docs/GUIDE-FR.md](docs/GUIDE-FR.md)
 
-> **Prototype.** It builds, passes the SDK host simulator and its own tests (36 checks), and installs; it has **not
-> yet been confirmed on an MPC**. See [What to check on the MPC](#what-to-check-on-the-mpc).
+> **Tested on an MPC Live III** (Gen 2, 64-bit), where it works. The 32-bit build for Gen 1 MPCs is included but has
+> not been tried on a machine. Some details have not been measured: see [Not measured yet](#not-measured-yet).
+
+**[Download the latest version](https://github.com/transistor2441/MIDIsidechain/releases/latest)**
 
 A trigger note (**C-2** by default) starts a ducking curve. While the curve runs, the plugin sends a **MIDI Control
 Change** whose value follows it, on its own MIDI port called **MIDIsidechain**. The MPC lists that port as a MIDI
@@ -30,21 +32,22 @@ timing controls. Picture drawn by the SDK's preview tool from the built plugin, 
 - [Timing and resolution](#timing-and-resolution)
 - [Limits](#limits)
 - [Troubleshooting](#troubleshooting)
-- [What to check on the MPC](#what-to-check-on-the-mpc)
+- [Not measured yet](#not-measured-yet)
 - [Build and test](#build-and-test)
 - [Project files](#project-files)
 
 ## Requirements
 
 - A standalone MPC with **MPC OS 3.10.1** or later: MPC Live III, XL (64-bit) or MPC X, Live, Live II, One, Key 61,
-  Key 37, Force (32-bit). Target and test device: **MPC Live III**.
+  Key 37, Force (32-bit). Tested on: **MPC Live III** only.
 - **Preferences → Enhancements (Beta) → Enable Enhancements** and **External Plugin Support** on.
 - It is an **instrument** plugin (only instruments receive MIDI notes), so it does **not** run on the MPC Sample.
 - **Not for the MPC desktop software**: its MIDI port is a Linux (ALSA) port, which exists only on standalone MPCs.
 
 ## Install
 
-1. Unzip `midisidechain-0.2.0-mpc.zip`.
+1. Download `midisidechain-0.2.0-mpc.zip` from the
+   [latest release](https://github.com/transistor2441/MIDIsidechain/releases/latest) and unzip it.
 2. Copy the folder `transistor2441 - VST - MIDIsidechain` into a folder called `VST2 Plugins` at the top of a drive
    the MPC uses (internal drive, SSD, SD card or USB drive).
 3. Restart the MPC. MIDIsidechain appears under **External Plugins** in Sounds mode, with its own tile.
@@ -211,7 +214,10 @@ trigger note ─► note filter (In Ch, In Note) ─► envelope: Attack → Hol
 | Steps or clicks on the volume | Attack 2 to 10 ms; a gentler curve; Min closer to Max. |
 | Duck feels late | Move the trigger notes a few ms earlier. |
 
-## What to check on the MPC
+## Not measured yet
+
+The plugin works on an MPC Live III. These details have not been checked one by one; reports are welcome in the
+[issues](https://github.com/transistor2441/MIDIsidechain/issues), with your MPC model and OS version.
 
 - [ ] The port appears in Preferences → MIDI / Sync, and MIDI Learn accepts its CC.
 - [ ] No zipper noise on track volume; how much the MPC smooths MIDI-learned changes.

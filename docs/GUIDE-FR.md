@@ -2,8 +2,9 @@
 
 Version 0.2.0 · pour MPC autonome (cible : MPC Live III) · par transistor2441 · [README en anglais](../README.md)
 
-> **Prototype.** Le plugin se compile, passe le simulateur du SDK et ses propres tests, et s'installe. Il n'a pas
-> encore été confirmé sur une MPC : voir [À vérifier sur la MPC](#à-vérifier-sur-la-mpc).
+> **Testé sur une MPC Live III** (Gen 2, 64 bits), où il fonctionne. La version 32 bits pour les MPC Gen 1 est fournie,
+> mais n'a pas été essayée sur une machine. Quelques détails n'ont pas été mesurés : voir
+> [Pas encore mesuré](#pas-encore-mesuré).
 
 ## En deux phrases
 
@@ -23,7 +24,8 @@ signal audio, avec la courbe de ton choix.
 
 ## Installation
 
-1. Décompresse `midisidechain-0.2.0-mpc.zip`.
+1. Télécharge `midisidechain-0.2.0-mpc.zip` depuis la
+   [dernière version](https://github.com/transistor2441/MIDIsidechain/releases/latest) et décompresse-le.
 2. Copie le dossier `transistor2441 - VST - MIDIsidechain` dans le dossier `VST2 Plugins`, à la racine d'un disque de
    la MPC (disque interne, SSD, carte SD ou clé USB).
 3. Redémarre la MPC. MIDIsidechain apparaît dans Sounds, rubrique **External Plugins**, avec sa vignette.
@@ -172,7 +174,9 @@ ton calibrage et ton routage restent en place.
 | Petits sauts ou clics sur le volume | Attack entre 2 et 10 ms ; une courbe plus douce ; Min plus proche de Max. |
 | Le ducking arrive en retard | Avance les notes de déclenchement de quelques ms. |
 
-## À vérifier sur la MPC
+## Pas encore mesuré
+
+Le plugin fonctionne sur une MPC Live III. Ces détails n'ont pas été vérifiés un par un.
 
 - [ ] Le port apparaît dans Preferences → MIDI / Sync et le MIDI Learn accepte son CC.
 - [ ] Pas de petits sauts audibles sur le volume.
