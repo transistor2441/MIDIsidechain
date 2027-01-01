@@ -2,7 +2,7 @@
 
 [English](MANUAL.md) · **Français** · [Retour au README](../README.fr.md)
 
-Version 0.2.0. MIDIsidechain est **en développement** : les réglages peuvent encore changer. Testé sur une MPC Live III
+Version 0.2.1. MIDIsidechain est **en développement** : les réglages peuvent encore changer. Testé sur une MPC Live III
 uniquement.
 
 ## Les réglages faciles à confondre

@@ -3,12 +3,12 @@
 ![MIDIsidechain tile](docs/images/tile.png)
 
 **MIDI-triggered sidechain curves for Akai MPC standalone**, by transistor2441.
-Version **0.2.0** · MPC Plugin SDK **1.2** · MIT licence · [Français](README.fr.md)
+Version **0.2.1** · MPC Plugin SDK **1.2** · MIT licence · [Français](README.fr.md)
 
 > **In development.** Tested on an **MPC Live III** (Gen 2, 64-bit), where it works. The 32-bit build for Gen 1 MPCs is included but has
 > not been tried on a machine. Some details have not been measured: see [Not measured yet](#not-measured-yet).
 
-**[Download the latest version](https://github.com/transistor2441/MIDIsidechain/raw/main/download/midisidechain-0.2.0-mpc.zip)** · **[User manual](docs/MANUAL.md)**
+**[Download the latest version](https://github.com/transistor2441/MIDIsidechain/raw/main/download/midisidechain-0.2.1-mpc.zip)** · **[User manual](docs/MANUAL.md)**
 
 A trigger note (**C-2** by default) starts a ducking curve. While the curve runs, the plugin sends a **MIDI Control
 Change** whose value follows it, on its own MIDI port called **MIDIsidechain**. The MPC lists that port as a MIDI
@@ -31,7 +31,7 @@ timing controls. Picture drawn by the SDK's preview tool from the built plugin, 
 
 ## Install
 
-1. Download [`midisidechain-0.2.0-mpc.zip`](https://github.com/transistor2441/MIDIsidechain/raw/main/download/midisidechain-0.2.0-mpc.zip) and unzip it.
+1. Download [`midisidechain-0.2.1-mpc.zip`](https://github.com/transistor2441/MIDIsidechain/raw/main/download/midisidechain-0.2.1-mpc.zip) and unzip it.
 2. Copy the folder `transistor2441 - VST - MIDIsidechain` into a folder called `VST2 Plugins` at the top of a drive
    the MPC uses (internal drive, SSD, SD card or USB drive).
 3. Restart the MPC. MIDIsidechain appears under **External Plugins** in Sounds mode, with its own tile.

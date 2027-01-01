@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 (1 January 2027)
+- **Q-Links** on lists and switches turn as a plain knob: each value takes an equal share of the travel, the value always sits exactly on one and never jumps back and forth, and the MPC is told the new value (the data wheel goes the same way). Built with the SDK framework's Q-Link rule (transistor2441/mpc-plugin-builder-sdk, branch `transistor2441`).
+
 ## 0.2.0 (17 December 2026)
 
 Built with MPC Plugin SDK 1.2.
